@@ -16,7 +16,7 @@ const STEPS = [
   },
   {
     title: "Confirm the plan.",
-    body: "One tap confirms what was decided. The patient sees what is new, changed or stopped.",
+    body: "Copy and paste the after-visit summary, then confirm the plan in one tap. The patient sees what is new, changed, or stopped, in their app.",
     screen: "Care plan",
   },
 ];
@@ -47,12 +47,6 @@ export default function PracticeSteps() {
             </li>
           ))}
         </ol>
-
-        <Reveal delay={0.2}>
-          <p className="mt-10 text-center text-lg text-text-primary font-medium">
-            Onboarding, reminders and support are our job.
-          </p>
-        </Reveal>
       </div>
     </section>
   );

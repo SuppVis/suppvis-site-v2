@@ -9,7 +9,7 @@ const LOOP: { step: string; owner: Owner; body: string }[] = [
   { step: "Log", owner: "suppvis", body: "The patient logs in seconds a day." },
   { step: "Analyze", owner: "suppvis", body: "SuppVis organizes the record." },
   { step: "Pre-chart", owner: "suppvis", body: "The Overview is ready before the visit." },
-  { step: "Visit", owner: "clinic", body: "You read, copy to chart and decide." },
+  { step: "Visit", owner: "clinic", body: "Easily familiarize yourself with what happened since the last visit, and be fully prepared before you walk into the room." },
 ];
 
 const clinicCount = LOOP.filter((s) => s.owner === "clinic").length;

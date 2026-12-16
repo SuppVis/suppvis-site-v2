@@ -6,12 +6,11 @@ import { ArrowLink } from "@/app/components/ScreenSection";
 import { PATIENTS_HREF, PORTAL_HREF } from "@/app/lib/site";
 
 const PATIENT_APP = [
-  "The plan is the home screen.",
+  "Their personalized routine is the home screen.",
   "One-tap logging.",
   "Calm reminders.",
   "Honest skips.",
   "All their health data in one place.",
-  "A voice in the visit.",
 ];
 
 const PORTAL = [
