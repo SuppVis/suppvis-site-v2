@@ -1,23 +1,24 @@
 import { Reveal, SectionDivider, SectionHeading, TealRule } from "@/app/components/ui";
-import PortalFrame from "@/app/components/PortalFrame";
+import MediaSlot from "@/app/components/MediaSlot";
+import type { MediaId } from "@/app/lib/media";
 import { PRODUCT } from "@/app/lib/stats";
 
 // The three actions that belong to the clinic. Everything else is ours.
-const STEPS = [
+const STEPS: { title: string; body: string; slot: MediaId }[] = [
   {
     title: "Invite.",
     body: `The front desk sends a text link or hands over a QR card. Designed to take about ${PRODUCT.inviteSeconds} seconds.`,
-    screen: "Invite a patient",
+    slot: "H03",
   },
   {
     title: "Read the Overview and copy to chart.",
     body: "Open the Overview before the visit, then copy the month into your own pre-chart template in one click.",
-    screen: "Copy to chart",
+    slot: "H04",
   },
   {
     title: "Confirm the plan.",
     body: "Copy and paste the after-visit summary, then confirm the plan in one tap. The patient sees what is new, changed, or stopped, in their app.",
-    screen: "Care plan",
+    slot: "H05",
   },
 ];
 
@@ -41,7 +42,7 @@ export default function PracticeSteps() {
                 <h3 className="mt-5 font-headline font-bold text-xl text-text-primary">{s.title}</h3>
                 <p className="mt-3 text-[15px] text-text-secondary leading-relaxed">{s.body}</p>
                 <div className="mt-auto pt-6">
-                  <PortalFrame screen={s.screen} size="small" />
+                  <MediaSlot id={s.slot} />
                 </div>
               </Reveal>
             </li>

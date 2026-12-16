@@ -4,8 +4,7 @@ import { useScrollReveal } from "@/app/hooks/useScrollReveal";
 import { BOOK_DEMO_HREF, PORTAL_HREF } from "@/app/lib/site";
 import { PRODUCT } from "@/app/lib/stats";
 import { primaryButton, secondaryButton } from "@/app/components/ui";
-import PortalFrame from "@/app/components/PortalFrame";
-import PhoneFrame from "@/app/components/PhoneFrame";
+import MediaSlot from "@/app/components/MediaSlot";
 
 export default function ClinicsHero() {
   const headRef = useScrollReveal<HTMLHeadingElement>(0.05);
@@ -61,8 +60,12 @@ export default function ClinicsHero() {
           ref={vizRef}
           className="scroll-reveal-scale mt-16 md:mt-20 max-w-[1040px] mx-auto grid grid-cols-1 md:grid-cols-[1fr_220px] gap-8 md:gap-6 items-end"
         >
-          <PortalFrame screen="Overview" caption="The Overview for one patient, pre-charted before the visit." />
-          <PhoneFrame screen="Dashboard" caption="The patient's plan as the home screen of the app." className="md:max-w-[220px]" />
+          <div className="min-w-0">
+            <MediaSlot id="H01" />
+          </div>
+          <div className="min-w-0 mx-auto w-full max-w-[220px]">
+            <MediaSlot id="H02" />
+          </div>
         </div>
       </div>
     </section>

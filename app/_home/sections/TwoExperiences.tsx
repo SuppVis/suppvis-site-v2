@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import { Reveal, SectionDivider, SectionHeading, TealRule } from "@/app/components/ui";
-import PortalFrame from "@/app/components/PortalFrame";
-import PhoneFrame from "@/app/components/PhoneFrame";
+import MediaSlot from "@/app/components/MediaSlot";
 import { ArrowLink } from "@/app/components/ScreenSection";
 import { PATIENTS_HREF, PORTAL_HREF } from "@/app/lib/site";
 
@@ -77,7 +76,7 @@ export default function TwoExperiences() {
               eyebrow="The patient app"
               title="Where the record gets made."
               points={PATIENT_APP}
-              frame={<PhoneFrame screen="Dashboard" className="max-w-[220px]" />}
+              frame={<div className="max-w-[220px] mx-auto"><MediaSlot id="H02" /></div>}
               href={PATIENTS_HREF}
               linkLabel="See the patient app"
             />
@@ -87,7 +86,7 @@ export default function TwoExperiences() {
               eyebrow="The portal"
               title="Where the clinician reads it."
               points={PORTAL}
-              frame={<PortalFrame screen="Patients roster" />}
+              frame={<MediaSlot id="P01" />}
               href={PORTAL_HREF}
               linkLabel="See the portal"
             />

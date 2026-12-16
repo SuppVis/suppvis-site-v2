@@ -4,11 +4,12 @@ import Footer from "../components/Footer";
 import { Reveal, SectionDivider, SectionHeading, primaryButton, secondaryButton } from "../components/ui";
 import { BOOK_DEMO_HREF, FOUNDING_FORM_HREF } from "../lib/site";
 import { PRODUCT } from "../lib/stats";
-import PortalScreens from "./sections/PortalScreens";
-import DataAreas from "./sections/DataAreas";
+import RecordGrid from "../components/RecordGrid";
+import Questions from "./sections/Questions";
 import { ComingNext, NeverDoes } from "./sections/NeverAndNext";
 
-// Plan: docs/WEBSITE_PLAN_v3.md, page 2. Product-description present tense
+// Plan: docs/WEBSITE_PLAN_v3.md, page 2, laid out per
+// docs/WEBSITE_LAYOUT_PLAN_v3_1.md section 4 (question-led). Product-description present tense
 // only; the portal runs on sample data today.
 const TITLE = "The portal - SuppVis";
 const DESCRIPTION =
@@ -53,12 +54,12 @@ export default function PortalPage() {
           </div>
         </section>
 
-        <PortalScreens />
-        <DataAreas />
+        <Questions />
+        <RecordGrid />
         <NeverDoes />
         <ComingNext />
 
-        <section className="relative py-24 md:py-32 px-6 bg-bg-secondary/40">
+        <section className="relative py-24 md:py-32 px-6 bg-bg-secondary/40 overflow-hidden">
           <SectionDivider />
           <div
             className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[500px] opacity-[0.06] pointer-events-none"

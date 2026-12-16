@@ -5,7 +5,7 @@ import { Reveal, SectionDivider, SectionHeading, primaryButton, secondaryButton 
 
 export default function ClinicsCta() {
   return (
-    <section className="relative py-24 md:py-32 px-6 bg-bg-secondary/40">
+    <section className="relative py-24 md:py-32 px-6 bg-bg-secondary/40 overflow-hidden">
       <SectionDivider />
       <div
         className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[500px] opacity-[0.06] pointer-events-none"
