@@ -230,7 +230,7 @@ export default function ResearchContent({
               Built on research.
             </h1>
             <p className="mt-8 max-w-[600px] mx-auto text-lg text-text-secondary leading-relaxed">
-              Every recommendation in SuppVis is grounded in peer-reviewed studies.
+              Every finding in SuppVis is grounded in peer-reviewed studies.
               We curate research from PubMed and Semantic Scholar, then classify
               and link it to the supplements and habits you track.
             </p>

@@ -5,15 +5,15 @@ import { useScrollReveal } from "../../hooks/useScrollReveal";
 const beliefs = [
   {
     headline: "Judgment stays with the clinician.",
-    body: "SuppVis assembles the record and proposes associations, labeled as associations. What they mean, and what to do about them, is the practitioner\u2019s call. The brief stops where clinical judgment starts.",
+    body: "SuppVis organizes the record and shows associations, labeled as associations. What they mean, and what to do about them, is the clinician\u2019s call.",
   },
   {
     headline: "The record starts with the patient.",
-    body: "Every entry comes from the person living it, a minute a day. Their practitioner reads it; the patient can always see everything in their own record.",
+    body: "Every entry comes from the person living it, in seconds a day. Their clinician reads it, and the patient can see everything in their own record.",
   },
   {
     headline: "Science you can audit.",
-    body: "Every insight traces to a research library of 33,000+ peer-reviewed studies, browsable publicly. Not influencer opinions. Not marketing claims. When the record isn\u2019t sufficient to say something, SuppVis says so.",
+    body: "Every finding traces to a cited source, and the research library is public. Not influencer opinions. Not marketing claims. When the evidence is thin, SuppVis says so.",
   },
 ];
 

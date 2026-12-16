@@ -28,20 +28,20 @@ export default function Origin() {
           </p>
           <p>So we built the record that fills that gap.</p>
           <p>
-            Patients log what they take, what they do, and how they feel, in
-            about a minute a day. Through their practice, their practitioner
-            sees that history in the SuppVis portal as a pre-visit brief, before
-            the visit starts. The portal is built for clinical judgment, not
-            around it: it shows the record and proposes associations, and the
-            practitioner decides what they mean.
+            Patients follow their clinician&rsquo;s plan in the SuppVis app, in
+            seconds a day. Their clinician reads the month in the SuppVis
+            portal, pre-charted before the visit. SuppVis organizes the record;
+            the clinician draws the conclusions.
           </p>
           <p>
-            The patient side is the SuppVis app. It keeps supplements,
-            medications, habits, and daily scores in one place, points out
-            timing patterns in the person&rsquo;s own record, and grounds every
-            insight in 33,000+{" "}
-            <a href="/sources" className="text-accent underline decoration-accent/40 hover:decoration-accent underline-offset-4 transition-colors">peer-reviewed
-            studies</a>.
+            The same two people do the evidence work behind it: clinical review
+            on one side, engineering on the other. Every finding in the
+            knowledge layers is reviewed and traced to a cited source, so the
+            record sits on evidence a clinician can check.{" "}
+            <a href="/evidence" className="text-accent underline decoration-accent/40 hover:decoration-accent underline-offset-4 transition-colors">
+              See the evidence
+            </a>
+            .
           </p>
           <p>
             SuppVis is not a supplement brand. We don&rsquo;t sell supplements.

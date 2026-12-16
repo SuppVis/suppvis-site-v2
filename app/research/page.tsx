@@ -9,7 +9,7 @@ import ResearchSources from "./sections/ResearchSources";
 export const metadata: Metadata = {
   title: "Research - SuppVis",
   description:
-    "SuppVis is built on peer-reviewed research. Browse the studies behind every recommendation. Curated from PubMed and Semantic Scholar, classified for quality, linked to specific supplements, habits, and outcomes.",
+    "SuppVis is built on peer-reviewed research. Browse the studies behind every finding. Curated from PubMed and Semantic Scholar, classified for quality, linked to specific supplements, habits, and outcomes.",
 };
 
 const API_BASE =

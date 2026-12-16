@@ -1,7 +1,7 @@
 "use client";
 
 import { useScrollReveal } from "../../hooks/useScrollReveal";
-import { BOOK_DEMO_HREF, PATIENT_WAITLIST_HREF } from "../../lib/site";
+import { BOOK_DEMO_HREF, PATIENTS_HREF } from "../../lib/site";
 
 export default function AboutCta() {
   const ref = useScrollReveal();
@@ -13,8 +13,8 @@ export default function AboutCta() {
           This is the record we wanted. Now it&rsquo;s yours.
         </h2>
         <p className="text-text-secondary text-lg mb-10">
-          Practitioners can book a demo of the portal. Patients can join the
-          beta of the app. Either way, you talk directly to us.
+          Practices can book a demo of the portal and the patient app. Either
+          way, you talk directly to us.
         </p>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -25,10 +25,10 @@ export default function AboutCta() {
             Book a demo
           </a>
           <a
-            href={PATIENT_WAITLIST_HREF}
+            href={PATIENTS_HREF}
             className="inline-flex items-center px-10 py-4.5 rounded-full border border-accent/50 text-accent text-lg font-semibold hover:bg-accent/10 hover:border-accent transition-colors"
           >
-            For patients
+            The patient app
           </a>
         </div>
 

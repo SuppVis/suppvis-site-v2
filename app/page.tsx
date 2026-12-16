@@ -3,25 +3,20 @@ import Nav from "./components/Nav";
 import Footer from "./components/Footer";
 import ClinicsHero from "./_home/sections/ClinicsHero";
 import BlindSpot from "./_home/sections/BlindSpot";
-import PreVisitBrief from "./_home/sections/PreVisitBrief";
-import PatientSide from "./_home/sections/PatientSide";
-import Vignettes from "./_home/sections/Vignettes";
-import DataLayers from "./_home/sections/DataLayers";
-import BetweenVisits from "./_home/sections/BetweenVisits";
-import {
-  EvidenceHonesty,
-  Independence,
-  WhoItsFor,
-} from "./_home/sections/EvidenceIndependence";
 import PracticeSteps from "./_home/sections/PracticeSteps";
+import LoopStrip from "./_home/sections/LoopStrip";
+import TwoExperiences from "./_home/sections/TwoExperiences";
+import SeeTiles from "./_home/sections/SeeTiles";
+import EvidenceStrip from "./_home/sections/EvidenceStrip";
+import ClinicianInCharge from "./_home/sections/ClinicianInCharge";
+import WhyPractices from "./_home/sections/WhyPractices";
 import ClinicsCta from "./_home/sections/ClinicsCta";
+import { PRODUCT } from "./lib/stats";
 
-// Spec: docs/CLINIC_PAGE_SPEC_v2.md. Not for production until every publish
-// gate in the spec is cleared (copy review, counsel, demo parity, real demo
-// link, approved merge). The section 13 boundary statement renders from Footer.
-const TITLE = "SuppVis for Practices | Walk in with the history already taken";
-const DESCRIPTION =
-  "SuppVis builds the between-visit history from what your patient actually did, every day, and hands it to you as a pre-visit brief before they sit down.";
+// Plan: docs/WEBSITE_PLAN_v3.md, page 1. Preview only until every gate in
+// plan section 7 is cleared. The boundary statement renders from Footer.
+const TITLE = "SuppVis for Practices | See the month between visits";
+const DESCRIPTION = `A complete record of what each patient did between visits, delivered pre-charted and designed to be read in under ${PRODUCT.readMinutesWord} minutes.`;
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -49,15 +44,13 @@ export default function Home() {
       <main>
         <ClinicsHero />
         <BlindSpot />
-        <PreVisitBrief />
-        <PatientSide />
-        <Vignettes />
-        <DataLayers />
-        <BetweenVisits />
-        <EvidenceHonesty />
-        <Independence />
-        <WhoItsFor />
         <PracticeSteps />
+        <LoopStrip />
+        <TwoExperiences />
+        <SeeTiles />
+        <EvidenceStrip />
+        <ClinicianInCharge />
+        <WhyPractices />
         <ClinicsCta />
       </main>
       <Footer />

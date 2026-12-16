@@ -2,15 +2,8 @@
 
 import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
-import { BOOK_DEMO_HREF } from "../lib/site";
+import { BOOK_DEMO_HREF, NAV_LINKS } from "../lib/site";
 
-const NAV_LINKS = [
-  { href: "/", label: "For practices" },
-  { href: "/portal", label: "How the portal works" },
-  { href: "/patients", label: "For patients" },
-  { href: "/research", label: "Research" },
-  { href: "/about", label: "About" },
-];
 
 function isActive(pathname: string | null, href: string) {
   if (!pathname) return false;
@@ -41,7 +34,7 @@ export default function Nav() {
       <div
         onClick={() => setMenuOpen(false)}
         aria-hidden="true"
-        className={`lg:hidden fixed inset-0 bg-bg-primary/95 backdrop-blur-lg transition-opacity duration-300 ${
+        className={`xl:hidden fixed inset-0 bg-bg-primary/95 backdrop-blur-lg transition-opacity duration-300 ${
           menuOpen
             ? "opacity-100 pointer-events-auto"
             : "opacity-0 pointer-events-none"
@@ -64,7 +57,7 @@ export default function Nav() {
           </a>
 
           {/* Desktop links */}
-          <div className="hidden lg:flex items-center gap-7">
+          <div className="hidden xl:flex items-center gap-7">
             {NAV_LINKS.map((l) => {
               const active = isActive(pathname, l.href);
               return (
@@ -91,7 +84,7 @@ export default function Nav() {
           {/* Mobile hamburger */}
           <button
             onClick={() => setMenuOpen(!menuOpen)}
-            className="lg:hidden relative w-8 h-8 flex items-center justify-center"
+            className="xl:hidden relative w-8 h-8 flex items-center justify-center"
             aria-label="Toggle menu"
             aria-expanded={menuOpen}
           >
@@ -117,7 +110,7 @@ export default function Nav() {
       {/* Mobile menu */}
       <div
         onClick={() => setMenuOpen(false)}
-        className={`lg:hidden fixed inset-0 top-16 md:top-20 transition-all duration-300 ${
+        className={`xl:hidden fixed inset-0 top-16 md:top-20 transition-all duration-300 ${
           menuOpen
             ? "opacity-100 pointer-events-auto"
             : "opacity-0 pointer-events-none"

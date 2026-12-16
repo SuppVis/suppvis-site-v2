@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "SuppVis | The between-visits record for practitioners and their patients",
+  title: "SuppVis | See the month between visits",
   description:
-    "Patients log what they take, what they do, and how they feel, in about a minute a day. Their practitioner gets the history as a pre-visit brief.",
+    "A complete record of what each patient did between visits, pre-charted for the clinician. Patients follow their plan in an app that takes seconds a day.",
   openGraph: {
-    title: "SuppVis | The between-visits record for practitioners and their patients",
+    title: "SuppVis | See the month between visits",
     description:
-      "Patients log what they take, what they do, and how they feel, in about a minute a day. Their practitioner gets the history as a pre-visit brief.",
+      "A complete record of what each patient did between visits, pre-charted for the clinician. Patients follow their plan in an app that takes seconds a day.",
     url: "https://suppvis.health/",
     siteName: "SuppVis",
     type: "website",

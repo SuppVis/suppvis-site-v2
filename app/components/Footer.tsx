@@ -1,13 +1,17 @@
 import BoundaryStatement from "./BoundaryStatement";
+import { BOOK_DEMO_HREF, NAV_LINKS, RESEARCH_HREF } from "../lib/site";
 
 const linkClass = "text-sm text-text-muted hover:text-text-secondary transition-colors";
 
 const PRODUCT_LINKS = [
-  { href: "/", label: "For practices" },
-  { href: "/portal", label: "Portal" },
-  { href: "/patients", label: "For patients" },
-  { href: "/research", label: "Research" },
+  ...NAV_LINKS.filter((l) => l.href !== "/about"),
+  { href: RESEARCH_HREF, label: "Research library" },
   { href: "/sources", label: "Sources" },
+];
+
+const COMPANY_LINKS = [
+  { href: "/about", label: "About" },
+  { href: BOOK_DEMO_HREF, label: "Book a demo" },
 ];
 
 const LEGAL_LINKS = [
@@ -52,9 +56,11 @@ export default function Footer() {
             <div>
               <h4 className="text-sm font-semibold text-text-primary mb-4">Company</h4>
               <ul className="space-y-2.5">
-                <li>
-                  <a href="/about" className={linkClass}>About</a>
-                </li>
+                {COMPANY_LINKS.map((l) => (
+                  <li key={l.href}>
+                    <a href={l.href} className={linkClass}>{l.label}</a>
+                  </li>
+                ))}
               </ul>
             </div>
 

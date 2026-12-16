@@ -127,7 +127,7 @@ export default function FoundingPracticeForm() {
         disabled={loading}
         className="w-full rounded-xl bg-accent text-bg-primary font-semibold text-base py-4 hover:bg-accent-hover transition-colors disabled:opacity-60"
       >
-        {loading ? "Sending..." : "Join the founding practices"}
+        {loading ? "Sending..." : "Become a founding practice"}
       </button>
     </form>
   );

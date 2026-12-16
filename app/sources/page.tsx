@@ -134,38 +134,6 @@ const researchSources = [
   },
 ];
 
-const homepageSources = [
-  {
-    id: 1,
-    claim: "$69.3B spent on supplements in 2024",
-    citation:
-      'Nutrition Business Journal, "State of Supplements" report, 2024. Reported via Nutraceuticals World, April 2025.',
-    url: "https://www.nutraceuticalsworld.com/exclusives/the-state-of-supplements-u-s-market-approaches-70-billion/",
-  },
-  {
-    id: 2,
-    claim:
-      "1 in 3 U.S. adults takes a prescription medication alongside a supplement",
-    citation:
-      'Farina EK, Austin KG, Lieberman HR. "Concomitant dietary supplement and prescription medication use is prevalent among US adults with doctor-informed medical conditions." J Acad Nutr Diet. 2014;114(11):1784-90.',
-    url: "https://pubmed.ncbi.nlm.nih.gov/24703929/",
-  },
-  {
-    id: 3,
-    claim: "Only 26.9% of supplements were recommended by a doctor",
-    citation:
-      'NHANES 2011\u20132018 dataset analysis. "Quantity, Duration, Adherence, and Reasons for Dietary Supplement Use among Adults." Nutrients. 2024.',
-    url: "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11206876/",
-  },
-  {
-    id: 4,
-    claim: "16% of U.S. adults take four or more supplements daily",
-    citation:
-      'NHANES 2021\u20132023 cycle data. "Trends in dietary supplement use among U.S. adults between 2011 and 2023." European Journal of Nutrition. 2025.',
-    url: "https://pubmed.ncbi.nlm.nih.gov/41128907/",
-  },
-];
-
 export default function SourcesPage() {
   return (
     <>
@@ -239,7 +207,7 @@ export default function SourcesPage() {
               Studies are classified by type (randomized controlled trials,
               meta-analyses, systematic reviews, observational, animal,
               mechanistic) and weighted toward higher-evidence study types in our
-              recommendations. The corpus updates continuously.
+              findings. The corpus updates continuously.
             </p>
 
             {/* Legal disclaimer */}
@@ -254,36 +222,6 @@ export default function SourcesPage() {
             </p>
           </section>
 
-          {/* Existing Homepage citations */}
-          <div className="max-w-[760px]">
-            <h2 className="font-headline font-bold text-xl md:text-2xl text-text-primary mb-8">
-              Homepage
-            </h2>
-
-            <ol className="space-y-10">
-              {homepageSources.map((s) => (
-                <li key={s.id}>
-                  <p className="text-text-secondary text-[15px] leading-[1.75]">
-                    <span className="text-accent font-semibold">[{s.id}]</span>{" "}
-                    <span className="font-semibold text-text-primary">
-                      {s.claim}
-                    </span>
-                  </p>
-                  <p className="text-text-muted text-[15px] leading-[1.75] mt-1">
-                    {s.citation}
-                  </p>
-                  <a
-                    href={s.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-accent hover:text-accent-hover text-[15px] transition-colors inline-flex items-center gap-1 mt-1"
-                  >
-                    View source &rarr;
-                  </a>
-                </li>
-              ))}
-            </ol>
-          </div>
         </div>
       </main>
       <Footer />
