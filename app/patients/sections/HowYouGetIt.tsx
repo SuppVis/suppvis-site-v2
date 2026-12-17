@@ -9,12 +9,15 @@ export default function HowYouGetIt() {
       <SectionDivider />
       <div className="max-w-[760px] mx-auto">
         <TealRule />
-        <SectionHeading>Through your practice.</SectionHeading>
+        <SectionHeading>How you get it.</SectionHeading>
         <Reveal delay={0.1}>
           <div className="mt-6 space-y-4 text-lg text-text-secondary leading-relaxed">
-            <p>Your clinic invites you by text or QR card.</p>
             <p>
-              Run a practice?{" "}
+              SuppVis comes through your practice. If your clinician uses it,
+              they&apos;ll send you an invite.
+            </p>
+            <p>
+              For practices:{" "}
               <a href={BOOK_DEMO_HREF} className={linkClass}>
                 Book a demo
               </a>
@@ -23,7 +26,7 @@ export default function HowYouGetIt() {
             <p>
               Not with a practice yet?{" "}
               <a href={`#${PATIENT_WAITLIST_ID}`} className={linkClass}>
-                Join the consumer beta waitlist
+                Join the waitlist
               </a>
               .
             </p>

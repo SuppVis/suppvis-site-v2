@@ -1,16 +1,16 @@
 import BoundaryStatement from "./BoundaryStatement";
-import { BOOK_DEMO_HREF, NAV_LINKS, RESEARCH_HREF } from "../lib/site";
+import { ABOUT_HREF, BOOK_DEMO_HREF, NAV_LINKS, RESEARCH_HREF } from "../lib/site";
 
 const linkClass = "text-sm text-text-muted hover:text-text-secondary transition-colors";
 
 const PRODUCT_LINKS = [
-  ...NAV_LINKS.filter((l) => l.href !== "/about"),
+  ...NAV_LINKS.filter((l) => l.href !== ABOUT_HREF),
   { href: RESEARCH_HREF, label: "Research library" },
   { href: "/sources", label: "Sources" },
 ];
 
 const COMPANY_LINKS = [
-  { href: "/about", label: "About" },
+  ...NAV_LINKS.filter((l) => l.href === ABOUT_HREF),
   { href: BOOK_DEMO_HREF, label: "Book a demo" },
 ];
 

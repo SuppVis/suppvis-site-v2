@@ -1,69 +1,15 @@
 import PairRow from "@/app/components/PairRow";
-import { Reveal, SectionDivider, SectionHeading, TealRule } from "@/app/components/ui";
 import type { MediaId } from "@/app/lib/media";
+import { SectionDivider, SectionHeading, TealRule } from "@/app/components/ui";
 
-// Layout plan v3.1, section 5: one patient action beside the portal result.
-// Bowel entries stay free of scale references until clinical review.
-const PAIRS: {
-  logs: { label: string; line: string };
-  sees: { label: string; line: string };
-  phoneSlot: MediaId;
-  portalSlot: MediaId;
-}[] = [
-  {
-    logs: { label: "One tap when a dose is taken", line: "The dose appears exactly as the clinician set it." },
-    sees: { label: "Adherence you can quote", line: "Taken, skipped and not logged, day by day." },
-    phoneSlot: "A01",
-    portalSlot: "P05",
-  },
-  {
-    logs: { label: "A skip, with a reason like “ran out”", line: "Forgot, ran out and felt unwell are normal answers." },
-    sees: { label: "Skip reasons, so a gap has an explanation", line: "Each gap carries the patient's own reason." },
-    phoneSlot: "A02",
-    portalSlot: "P15",
-  },
-  {
-    logs: { label: "A symptom flag with severity and time", line: "Logged when it happens, not recalled weeks later." },
-    sees: { label: "The flag at the top of To review, with what came before", line: "Ordered by fixed clinical rules." },
-    phoneSlot: "A03",
-    portalSlot: "P04",
-  },
-  {
-    logs: { label: "A blood pressure or weight reading", line: "Entered in a few taps." },
-    sees: { label: "The reading against their usual range", line: "Labeled by source." },
-    phoneSlot: "A04",
-    portalSlot: "P09",
-  },
-  {
-    logs: { label: "Food in their own words, no calories", line: "A quick note, not a nutrition tracker." },
-    sees: { label: "A paper-style diary you can scan", line: "Lined up with the days before each flag." },
-    phoneSlot: "A05",
-    portalSlot: "P11",
-  },
-  {
-    logs: { label: "Period start and symptoms, no predictions", line: "Logged when it happens." },
-    sees: { label: "Cycles aligned at day one", line: "With flags and metrics on top." },
-    phoneSlot: "A06",
-    portalSlot: "P12",
-  },
-  {
-    logs: { label: "Bowel movements", line: "Logged in seconds." },
-    sees: { label: "Patterns grouped for review", line: "Shown alongside the rest of the record." },
-    phoneSlot: "A07",
-    portalSlot: "P16",
-  },
-  {
-    logs: { label: "What they want to discuss, before the visit", line: "In their own words." },
-    sees: { label: "Their words, on the Overview", line: "Before they sit down." },
-    phoneSlot: "A08",
-    portalSlot: "P08",
-  },
-  {
-    logs: { label: "Their routine updates after the visit", line: "New, Changed and Stopped markers on each item." },
-    sees: { label: "The plan you confirmed in one tap", line: "From the after-visit summary you pasted." },
-    phoneSlot: "A09",
-    portalSlot: "P14",
-  },
+// Plan section 2. Phone left, portal right. Patient page rule: no
+// correlation, association or cause words anywhere.
+const PAIRS: { logs: string; sees: string; phone: MediaId; portal: MediaId }[] = [
+  { logs: "Tap once when you take something", sees: "Adherence they can trust", phone: "A01", portal: "P04" },
+  { logs: "Skip with a reason, like “ran out”", sees: "Why there's a gap, not just that there is one", phone: "A02", portal: "P10" },
+  { logs: "Flag a symptom with when it happened", sees: "It at the top of their review, with what came before", phone: "A03", portal: "P03" },
+  { logs: "Log food, cycle or vitals in your own words", sees: "It lined up on one timeline with everything else", phone: "A04", portal: "P11" },
+  { logs: "Open the app after your visit", sees: "Your routine already updated: what's new, changed or stopped", phone: "A05", portal: "P12" },
 ];
 
 export default function Pairs() {
@@ -73,16 +19,19 @@ export default function Pairs() {
       <div className="max-w-[1100px] mx-auto">
         <div className="max-w-[820px]">
           <TealRule />
-          <SectionHeading>Seconds a day for them. The whole month for you.</SectionHeading>
-          <Reveal delay={0.1}>
-            <p className="mt-6 text-lg text-text-secondary leading-relaxed">
-              Each thing a patient logs becomes something the clinician can read.
-            </p>
-          </Reveal>
+          <SectionHeading>Seconds a day for you. The whole month for your clinician.</SectionHeading>
         </div>
-        <div className="mt-16 space-y-20 md:space-y-24">
+        <div className="mt-16 space-y-24 md:space-y-28">
           {PAIRS.map((p) => (
-            <PairRow key={p.phoneSlot} {...p} />
+            <PairRow
+              key={p.phone}
+              logs={{ label: p.logs }}
+              sees={{ label: p.sees }}
+              phoneSlot={p.phone}
+              portalSlot={p.portal}
+              logsEyebrow="You"
+              seesEyebrow="Your clinician"
+            />
           ))}
         </div>
       </div>

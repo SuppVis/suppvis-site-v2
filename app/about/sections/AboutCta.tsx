@@ -1,40 +1,21 @@
-"use client";
-
-import { useScrollReveal } from "../../hooks/useScrollReveal";
-import { BOOK_DEMO_HREF, PATIENTS_HREF } from "../../lib/site";
+import { Reveal, SectionDivider, SectionHeading, primaryButton } from "@/app/components/ui";
+import { ArrowLink } from "@/app/components/ScreenSection";
+import { BOOK_DEMO_HREF, EVIDENCE_HREF } from "@/app/lib/site";
 
 export default function AboutCta() {
-  const ref = useScrollReveal();
-
   return (
-    <section className="py-[120px] md:py-[160px] px-6">
-      <div ref={ref} className="scroll-reveal max-w-[640px] mx-auto text-center">
-        <h2 className="font-headline font-extrabold text-3xl sm:text-4xl md:text-5xl text-text-primary mb-6 leading-tight">
-          This is the record we wanted. Now it&rsquo;s yours.
-        </h2>
-        <p className="text-text-secondary text-lg mb-10">
-          Practices can book a demo of the portal and the patient app. Either
-          way, you talk directly to us.
-        </p>
-
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <a
-            href={BOOK_DEMO_HREF}
-            className="inline-flex items-center px-10 py-4.5 rounded-full bg-accent text-bg-primary text-lg font-semibold hover:bg-accent-hover transition-all hover:shadow-[0_0_20px_rgba(20,184,166,0.3)]"
-          >
-            Book a demo
-          </a>
-          <a
-            href={PATIENTS_HREF}
-            className="inline-flex items-center px-10 py-4.5 rounded-full border border-accent/50 text-accent text-lg font-semibold hover:bg-accent/10 hover:border-accent transition-colors"
-          >
-            The patient app
-          </a>
-        </div>
-
-        <div className="mt-12 flex flex-col items-center gap-3 text-[15px] text-text-secondary">
-          <span>Your feedback shapes the product</span>
-        </div>
+    <section className="relative py-24 md:py-32 px-6 bg-bg-secondary/40">
+      <SectionDivider />
+      <div className="max-w-[760px] mx-auto text-center">
+        <SectionHeading>See it with a sample patient.</SectionHeading>
+        <Reveal delay={0.1}>
+          <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-6">
+            <a href={BOOK_DEMO_HREF} className={primaryButton}>
+              Book a demo
+            </a>
+            <ArrowLink href={EVIDENCE_HREF}>See the evidence</ArrowLink>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

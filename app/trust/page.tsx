@@ -1,16 +1,19 @@
-// DRAFT FOR ATTORNEY REVIEW. Counsel reviews this page before merge (plan
-// section 7). This is not legal advice. The Data handling block (plan page 5,
-// section 6) is intentionally omitted until Harkos and counsel confirm the
-// exact wording.
+// Plan: docs/v4/Website_Plan_v4_ClinicalRules_Approved_2026-12-16.md. The
+// canonical list of SuppVis rules; the portal "What it never does" list links
+// here. Not legal advice. Gate: confirm the clinical assistant never suggests
+// a supplement, peptide or habit for a plan; if it does, the third line of
+// "will never do" and of "The AI" change before publish.
 import type { Metadata } from "next";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
-import { Reveal, SectionDivider, SectionHeading, primaryButton, secondaryButton } from "../components/ui";
-import { BOOK_DEMO_HREF, EVIDENCE_HREF } from "../lib/site";
+import { Reveal, SectionDivider, SectionHeading, primaryButton } from "../components/ui";
+import { BOOK_DEMO_HREF } from "../lib/site";
+import { PRODUCT } from "../lib/stats";
+import { DATA_STATEMENT } from "../lib/dataStatement";
 
 const TITLE = "Clinical rules - SuppVis";
 const DESCRIPTION =
-  "What SuppVis will and will not do. The clinician is in charge; SuppVis organizes the record.";
+  "Built to support your judgment, never replace it. The rules SuppVis follows, and the ones it will never break.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -27,40 +30,71 @@ export const metadata: Metadata = {
 
 const RULES: { id: string; title: string; points: string[] }[] = [
   {
-    id: "clinician",
-    title: "The clinician is in charge.",
+    id: "never",
+    title: "What SuppVis will never do.",
     points: [
-      "SuppVis does not diagnose.",
-      "It never recommends a medication, a dose or a plan item.",
-      "It organizes the record.",
+      "Diagnose.",
+      "Recommend a medication, a dose, or skipping one.",
+      "Recommend a supplement, peptide or habit for a plan; that's your call.",
+      "Color a result good or bad.",
+      "Write to your EHR.",
     ],
   },
   {
-    id: "fixed-rules",
-    title: "Fixed rules, not AI ranking.",
-    points: ["The order of the review list is set by fixed clinical rules, safety first."],
+    id: "review-list",
+    title: "How the review list is ordered.",
+    points: [
+      "Fixed clinical rules, never AI.",
+      "Always in this order: safety readings and interaction flags, then items waiting on you, then values outside reference range, then logged deviations from the plan.",
+      `Capped at ${PRODUCT.reviewListCapWord}, so the list stays readable.`,
+    ],
   },
   {
     id: "honest-data",
     title: "Honest data.",
     points: [
-      "A day with no log is never counted as a skip.",
-      "Associations are timing in the patient's own record, not causation.",
+      "A day with no log is not a skip; it is shown as not logged.",
+      "Associations are timing, not cause; each carries a confidence label, and medications are held constant.",
+      `“Usual” means this patient's usual: the middle range of their own prior ${PRODUCT.usualRangeDays} days, not a population average.`,
       "Device data is labeled by source and never blended across vendors.",
+      "Labs appear exactly as the lab printed them.",
     ],
   },
   {
     id: "medications",
     title: "Medications.",
-    points: ["Logged for interaction flags and analysis context only."],
+    points: [
+      "Logged for interaction flags and context only.",
+      "Prescriptions never get an effect score or an adherence percent.",
+      "SuppVis never advises on a medication.",
+    ],
   },
   {
-    id: "patient-side",
-    title: "Patient-side restraint.",
+    id: "patients",
+    title: "What patients see, and what they don't.",
     points: [
-      "Patients see no scores of good or bad, no forecasts and no cause words.",
-      "Pattern finding belongs to the clinician.",
+      "They see their own record against their own usual range.",
+      "They don't see grades, BMI, calorie counts, cycle predictions, or correlations and cause words; finding patterns is the clinician's job, in the portal.",
+      "Nothing sensitive ever appears in a notification.",
     ],
+  },
+  {
+    id: "ai",
+    title: "The AI.",
+    points: [
+      "It answers from the evidence base, applied to this patient's record.",
+      "It cites a source for every statement and says when the evidence is thin.",
+      "It never recommends a medication, a dose or a plan item.",
+      "The AI writes the words; the facts come from the evidence.",
+    ],
+  },
+  // DRAFT FOR ATTORNEY REVIEW. Section 8: the same approved statement as the
+  // For practices FAQ, with the same three publish checks. Text and gates
+  // live in app/lib/dataStatement.ts. No visible banner.
+  {
+    id: "patient-data",
+    title: "Patient data, today and at launch.",
+    points: [DATA_STATEMENT],
   },
 ];
 
@@ -69,7 +103,7 @@ export default function TrustPage() {
     <>
       <Nav />
       <main>
-        <section className="relative pt-32 pb-16 md:pt-44 md:pb-20 px-6 overflow-hidden">
+        <section className="relative pt-32 pb-16 md:pt-44 md:pb-24 px-6 overflow-hidden">
           <div
             className="absolute top-[30%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[700px] rounded-full opacity-[0.07] pointer-events-none"
             style={{ background: "radial-gradient(circle, rgba(20,184,166,0.5) 0%, transparent 70%)" }}
@@ -77,8 +111,11 @@ export default function TrustPage() {
           <div className="relative max-w-[860px] mx-auto text-center">
             <p className="text-sm font-medium text-accent uppercase tracking-widest mb-6">Clinical rules</p>
             <h1 className="font-headline font-extrabold text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-text-primary leading-[1.05] tracking-tight">
-              What SuppVis will and will not do.
+              Built to support your judgment, never replace it.
             </h1>
+            <p className="mt-8 max-w-[640px] mx-auto text-lg md:text-xl text-text-secondary leading-relaxed">
+              The rules SuppVis follows, and the ones it will never break.
+            </p>
           </div>
         </section>
 
@@ -87,8 +124,8 @@ export default function TrustPage() {
             {RULES.map((r, i) => (
               <Reveal
                 key={r.id}
-                delay={i * 0.05}
-                className="grid grid-cols-1 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.4fr)] gap-4 md:gap-10 py-10"
+                delay={Math.min(i, 3) * 0.05}
+                className="grid grid-cols-1 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.4fr)] gap-4 md:gap-10 py-10 md:py-12"
               >
                 <h2 id={r.id} className="font-headline font-bold text-2xl text-text-primary scroll-mt-24">
                   {r.title}
@@ -109,14 +146,11 @@ export default function TrustPage() {
         <section className="relative py-24 md:py-32 px-6 bg-bg-secondary/40">
           <SectionDivider />
           <div className="relative max-w-[760px] mx-auto text-center">
-            <SectionHeading>See the rules at work.</SectionHeading>
+            <SectionHeading>See it with a sample patient.</SectionHeading>
             <Reveal delay={0.1}>
-              <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+              <div className="mt-10 flex justify-center">
                 <a href={BOOK_DEMO_HREF} className={primaryButton}>
                   Book a demo
-                </a>
-                <a href={EVIDENCE_HREF} className={secondaryButton}>
-                  See the evidence
                 </a>
               </div>
             </Reveal>

@@ -2,21 +2,20 @@ import type { Metadata } from "next";
 import Nav from "./components/Nav";
 import Footer from "./components/Footer";
 import ClinicsHero from "./_home/sections/ClinicsHero";
-import BlindSpot from "./_home/sections/BlindSpot";
-import PracticeSteps from "./_home/sections/PracticeSteps";
-import LoopStrip from "./_home/sections/LoopStrip";
-import TwoExperiences from "./_home/sections/TwoExperiences";
-import SeeTiles from "./_home/sections/SeeTiles";
 import EvidenceStrip from "./_home/sections/EvidenceStrip";
-import ClinicianInCharge from "./_home/sections/ClinicianInCharge";
-import WhyPractices from "./_home/sections/WhyPractices";
+import BlindSpot from "./_home/sections/BlindSpot";
+import ValueProps from "./_home/sections/ValueProps";
+import PracticeSteps from "./_home/sections/PracticeSteps";
+import BuiltFor from "./_home/sections/BuiltFor";
+import Faq from "./_home/sections/Faq";
 import ClinicsCta from "./_home/sections/ClinicsCta";
 import { PRODUCT } from "./lib/stats";
 
-// Plan: docs/WEBSITE_PLAN_v3.md, page 1. Preview only until every gate in
-// plan section 7 is cleared. The boundary statement renders from Footer.
+// Plan: docs/v4/Website_Plan_v4_ForPractices_Approved_2026-12-16.md. A
+// value-led page with one product visual (hero). Screen depth lives on
+// /portal and /patients. The boundary statement renders from Footer.
 const TITLE = "SuppVis for Practices | See the month between visits";
-const DESCRIPTION = `A complete record of what each patient did between visits, delivered pre-charted and designed to be read in under ${PRODUCT.readMinutesWord} minutes.`;
+const DESCRIPTION = `SuppVis gives your practice a complete record of what each patient did between visits, pre-charted and designed to be read in under ${PRODUCT.readMinutesWord} minutes.`;
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -43,14 +42,12 @@ export default function Home() {
       <Nav />
       <main>
         <ClinicsHero />
-        <BlindSpot />
-        <PracticeSteps />
-        <LoopStrip />
-        <TwoExperiences />
-        <SeeTiles />
         <EvidenceStrip />
-        <ClinicianInCharge />
-        <WhyPractices />
+        <BlindSpot />
+        <ValueProps />
+        <PracticeSteps />
+        <BuiltFor />
+        <Faq />
         <ClinicsCta />
       </main>
       <Footer />

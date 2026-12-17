@@ -1,19 +1,16 @@
 import { Reveal, SectionDivider, SectionHeading, TealRule } from "@/app/components/ui";
-import { PlannedBadge } from "@/app/components/ScreenSection";
+import { ArrowLink, PlannedBadge } from "@/app/components/ScreenSection";
+import { TRUST_HREF } from "@/app/lib/site";
 
 const NEVER = [
-  "No good or bad colors.",
-  "No effect or adherence percent on prescriptions.",
-  "Nothing written back to the EHR.",
-  "No conclusions. Those belong to the clinician.",
+  "It never diagnoses.",
+  "It never recommends a medication, a dose or a plan item.",
+  "It never colors a result good or bad.",
+  "It never writes to your EHR.",
 ];
 
-const NEXT = [
-  "Clinical assistant",
-  "Intake from Fullscript",
-  "Intake from appointment files",
-  "EHR launch",
-];
+// No EHR is named.
+const NEXT = ["Intake from Fullscript", "Intake from EHRs"];
 
 export function NeverDoes() {
   return (
@@ -31,6 +28,9 @@ export function NeverDoes() {
             </Reveal>
           ))}
         </div>
+        <div className="mt-10">
+          <ArrowLink href={TRUST_HREF}>See the clinical rules</ArrowLink>
+        </div>
       </div>
     </section>
   );
@@ -43,12 +43,7 @@ export function ComingNext() {
       <div className="max-w-[1000px] mx-auto">
         <TealRule />
         <SectionHeading>Coming next.</SectionHeading>
-        <Reveal delay={0.1}>
-          <p className="mt-6 text-lg text-text-secondary leading-relaxed">
-            Planned, not available today.
-          </p>
-        </Reveal>
-        <ul className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <ul className="mt-12 grid grid-cols-1 sm:grid-cols-2 gap-4">
           {NEXT.map((n, i) => (
             <li key={n}>
               <Reveal delay={i * 0.06} className="h-full flex items-center justify-between gap-4 rounded-3xl bg-bg-secondary border border-white/5 p-6">

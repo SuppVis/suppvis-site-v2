@@ -4,19 +4,20 @@ import Footer from "../components/Footer";
 import FoundingPracticeForm from "../_home/FoundingPracticeForm";
 import { PRODUCT } from "../lib/stats";
 
-// Destination for "Book a demo" (plan page 6). Once the real calendar link
-// exists, set BOOK_DEMO_HREF in app/lib/site.ts. The existing noindex stays
-// until the merge decision.
+// Plan: docs/v4/Website_Plan_v4_Company_Demo_Approved_2026-12-16.md. Once the
+// real calendar link exists, set BOOK_DEMO_HREF in app/lib/site.ts. The
+// existing noindex stays; Tanner removes it at merge.
 export const metadata: Metadata = {
   title: "Book a demo - SuppVis",
   robots: { index: false, follow: false },
 };
 
-const COVERS = [
-  "The Patients roster",
-  "One sample patient's Overview",
+const SHOW = [
+  "The patient roster",
+  "One patient's month on the Overview",
   "Copy to chart",
-  "The patient app",
+  "Asking the assistant a question about that patient",
+  "The patient's app",
 ];
 
 export default function DemoPage() {
@@ -27,19 +28,19 @@ export default function DemoPage() {
         <div className="max-w-[760px] mx-auto">
           <div className="text-center">
             <div className="h-1 w-10 rounded-full bg-accent mx-auto mb-8" />
-            <h1 className="font-headline font-extrabold text-4xl sm:text-5xl text-text-primary leading-tight">
-              Book a demo
+            <h1 className="font-headline font-extrabold text-4xl sm:text-5xl md:text-6xl text-text-primary leading-[1.05] tracking-tight">
+              See it with a sample patient.
             </h1>
-            <p className="mt-6 text-lg text-text-secondary leading-relaxed">
-              {PRODUCT.demoMinutes} minutes with a sample patient.
+            <p className="mt-6 text-lg md:text-xl text-text-secondary leading-relaxed">
+              {PRODUCT.demoMinutes} minutes, on video, with our team.
             </p>
           </div>
 
-          <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="mt-16 grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div className="rounded-3xl bg-bg-secondary border border-white/5 p-7">
-              <h2 className="font-headline font-bold text-xl text-text-primary">What it covers</h2>
+              <h2 className="font-headline font-bold text-xl text-text-primary">What we&apos;ll show you</h2>
               <ul className="mt-4 space-y-2.5">
-                {COVERS.map((c) => (
+                {SHOW.map((c) => (
                   <li key={c} className="flex gap-3 text-[15px] text-text-secondary">
                     <span className="mt-[9px] w-1.5 h-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
                     {c}
@@ -48,24 +49,23 @@ export default function DemoPage() {
               </ul>
             </div>
             <div className="rounded-3xl bg-bg-secondary border border-white/5 p-7">
-              <h2 className="font-headline font-bold text-xl text-text-primary">Who should attend</h2>
+              <h2 className="font-headline font-bold text-xl text-text-primary">Who should join</h2>
               <p className="mt-4 text-[15px] text-text-secondary leading-relaxed">
-                The clinician, plus your front desk lead. Inviting patients is
-                the front desk&apos;s part, so it helps to see it together.
+                The clinician, plus whoever runs your front desk. Invites start
+                with them.
               </p>
             </div>
           </div>
 
-          <div className="mt-14 rounded-3xl bg-bg-secondary border border-accent/15 p-6 sm:p-10">
-            <h2 className="font-headline font-bold text-2xl text-text-primary text-center">
+          <div className="mt-16 rounded-3xl bg-bg-secondary border border-accent/15 p-6 sm:p-10">
+            <h2 className="mb-8 font-headline font-bold text-2xl text-text-primary text-center">
               Tell us about your practice
             </h2>
-            <p className="mt-3 mb-8 text-center text-text-secondary">
-              We&apos;ll reach out to find a time, and you can become a founding
-              practice.
-            </p>
             <FoundingPracticeForm />
           </div>
+          <p className="mt-6 text-center text-sm text-text-muted leading-relaxed">
+            Demos use sample data. No real patient information is shown or needed.
+          </p>
         </div>
       </main>
       <Footer />

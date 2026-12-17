@@ -1,6 +1,6 @@
 // The single source for every figure on the marketing site. Section files
 // import from here and never type a number into copy. See
-// docs/WEBSITE_PLAN_v3.md section 5.
+// docs/WEBSITE_PLAN_v3.md section 5 and docs/v4/.
 
 function fmt(n: number) {
   return n.toLocaleString("en-US");
@@ -42,4 +42,5 @@ export const PRODUCT = {
   reviewListCapWord: "six",
   previsitHours: fmt(48),
   demoMinutes: fmt(20),
+  usualRangeDays: fmt(60), // "usual" is the middle range of the prior N days
 } as const;

@@ -1,7 +1,6 @@
 import { BOOK_DEMO_HREF, FOUNDING_FORM_ID } from "@/app/lib/site";
-import { PRODUCT } from "@/app/lib/stats";
 import FoundingPracticeForm from "../FoundingPracticeForm";
-import { Reveal, SectionDivider, SectionHeading, primaryButton, secondaryButton } from "@/app/components/ui";
+import { Reveal, SectionDivider, SectionHeading, primaryButton } from "@/app/components/ui";
 
 export default function ClinicsCta() {
   return (
@@ -15,16 +14,12 @@ export default function ClinicsCta() {
         <SectionHeading>Become a founding practice.</SectionHeading>
         <Reveal delay={0.1}>
           <p className="mt-6 text-lg text-text-secondary leading-relaxed">
-            Book a demo to see SuppVis with a sample patient in{" "}
-            {PRODUCT.demoMinutes} minutes, or tell us about your practice below
-            and we&apos;ll reach out.
+            Founding practices work directly with our team, shape what we build
+            next, and are first to connect real patients.
           </p>
-          <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <div className="mt-10 flex justify-center">
             <a href={BOOK_DEMO_HREF} className={primaryButton}>
               Book a demo
-            </a>
-            <a href={`#${FOUNDING_FORM_ID}`} className={secondaryButton}>
-              Become a founding practice
             </a>
           </div>
         </Reveal>

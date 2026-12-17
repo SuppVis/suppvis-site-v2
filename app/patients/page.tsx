@@ -3,19 +3,18 @@ import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import WaitlistClose from "../components/WaitlistClose";
 import MediaSlot from "../components/MediaSlot";
-import RecordGrid from "../components/RecordGrid";
 import { primaryButton } from "../components/ui";
 import { BOOK_DEMO_HREF } from "../lib/site";
 import Pairs from "./sections/Pairs";
-import { Metrics, NoGoodOrBad, Reminders } from "./sections/Standalone";
+import { HealthHub, LivedWith } from "./sections/Standalone";
 import HowYouGetIt from "./sections/HowYouGetIt";
 
-// Plan: docs/WEBSITE_PLAN_v3.md, page 3, laid out per
-// docs/WEBSITE_LAYOUT_PLAN_v3_1.md section 5 (pairs). Patients get SuppVis
-// through their practice; the consumer beta waitlist is one pointer.
+// Plan: docs/v4/Website_Plan_v4_Patients_Approved_2026-12-16.md. Patients get
+// SuppVis through their practice; the consumer beta waitlist is one pointer.
+// No correlation, association or cause words on this page.
 const TITLE = "The patient app - SuppVis";
 const DESCRIPTION =
-  "Your clinician's plan, in your pocket. Log what your clinician asked you to track, see it back over time, and bring your own words to the next visit.";
+  "Your clinician's plan, in your pocket. One place to follow your routine, log what your clinician asked you to track, and see it all over time.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -47,8 +46,8 @@ export default function PatientsPage() {
                 Your clinician&apos;s plan, in your pocket.
               </h1>
               <p className="mt-8 max-w-[600px] mx-auto lg:mx-0 text-lg md:text-xl text-text-secondary leading-relaxed">
-                One place to log what your clinician asked you to track, see it
-                back over time, and bring your own words to the next visit.
+                One place to follow your routine, log what your clinician asked
+                you to track, and see it all over time.
               </p>
               <div className="mt-10 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
                 <a href={BOOK_DEMO_HREF} className={primaryButton}>
@@ -58,7 +57,7 @@ export default function PatientsPage() {
                   href="#how-you-get-it"
                   className="text-sm font-medium text-text-secondary hover:text-text-primary transition-colors"
                 >
-                  How patients get it &darr;
+                  How you get it &darr;
                 </a>
               </div>
             </div>
@@ -69,10 +68,8 @@ export default function PatientsPage() {
         </section>
 
         <Pairs />
-        <Reminders />
-        <Metrics />
-        <NoGoodOrBad />
-        <RecordGrid />
+        <LivedWith />
+        <HealthHub />
         <HowYouGetIt />
 
         {/* Consumer beta waitlist: existing form and handler, anchor #waitlist */}

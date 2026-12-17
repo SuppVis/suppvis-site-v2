@@ -1,57 +1,36 @@
-import { Reveal, SectionDivider, SectionHeading, TealRule } from "@/app/components/ui";
+import { Reveal } from "@/app/components/ui";
 import { ArrowLink } from "@/app/components/ScreenSection";
 import { EVIDENCE_HREF } from "@/app/lib/site";
 import { FROM_EXEC_SUMMARY, LIVE_RESEARCH } from "@/app/lib/stats";
 
-// The headline figure is studies indexed, matching /research.
+// Evidence band. Depth lives on /evidence; this states it in one line.
 const NUMBERS = [
   { value: LIVE_RESEARCH.studies, label: "studies indexed" },
-  { value: LIVE_RESEARCH.highQualityStudies, label: "RCTs, meta-analyses and systematic reviews" },
-  { value: LIVE_RESEARCH.supplementsCovered, label: "supplements covered" },
-  { value: LIVE_RESEARCH.habitFindings, label: `habit findings across ${LIVE_RESEARCH.habits} habits` },
-  { value: `Over ${FROM_EXEC_SUMMARY.evidenceClaims}`, label: "evidence claims" },
+  { value: `${FROM_EXEC_SUMMARY.evidenceClaims}+`, label: "evidence claims" },
+  { value: FROM_EXEC_SUMMARY.peptides, label: "peptides" },
+  { value: FROM_EXEC_SUMMARY.conditions, label: "conditions" },
 ];
 
 export default function EvidenceStrip() {
-  const [headline, ...rest] = NUMBERS;
   return (
-    <section className="relative py-24 md:py-32 px-6">
-      <SectionDivider />
-      <div className="max-w-[1200px] mx-auto">
-        <div className="max-w-[820px]">
-          <TealRule />
-          <SectionHeading>Evidence behind every screen.</SectionHeading>
-          <Reveal delay={0.1}>
-            <p className="mt-6 text-lg text-text-secondary leading-relaxed">
-              Every finding traced to a cited source. The clinician draws the
-              conclusions.
-            </p>
-          </Reveal>
-        </div>
-
-        <Reveal delay={0.15}>
-          <div className="mt-14 grid grid-cols-1 lg:grid-cols-[1.2fr_2fr] gap-4">
-            <div className="rounded-3xl bg-bg-secondary border border-accent/20 p-8 sm:p-10 flex flex-col justify-end">
-              <p className="font-headline font-extrabold text-5xl sm:text-6xl text-text-primary tabular-nums tracking-tight">
-                {headline.value}
-              </p>
-              <p className="mt-3 text-text-secondary">{headline.label}</p>
+    <section aria-label="Evidence" className="relative px-6 pb-24 md:pb-32">
+      <Reveal className="max-w-[1100px] mx-auto rounded-3xl border border-white/[0.06] bg-bg-secondary/60 px-6 py-10 sm:px-10 md:py-12">
+        <dl className="grid grid-cols-2 lg:grid-cols-4 gap-y-8 gap-x-6">
+          {NUMBERS.map((n) => (
+            <div key={n.label} className="text-center lg:text-left">
+              <dt className="sr-only">{n.label}</dt>
+              <dd className="font-headline font-extrabold text-3xl sm:text-4xl text-text-primary tabular-nums tracking-tight">
+                {n.value}
+              </dd>
+              <dd className="mt-1.5 text-sm text-text-secondary">{n.label}</dd>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {rest.map((n) => (
-                <div key={n.label} className="rounded-3xl bg-bg-secondary border border-white/5 p-6 sm:p-7">
-                  <p className="font-headline font-bold text-3xl text-text-primary tabular-nums">{n.value}</p>
-                  <p className="mt-2 text-[14.5px] text-text-secondary">{n.label}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </Reveal>
-
-        <div className="mt-10">
+          ))}
+        </dl>
+        <div className="mt-10 pt-8 border-t border-white/[0.06] flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+          <p className="text-text-secondary">Every finding traced to a cited source.</p>
           <ArrowLink href={EVIDENCE_HREF}>See the evidence</ArrowLink>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }

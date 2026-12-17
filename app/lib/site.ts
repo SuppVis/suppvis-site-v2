@@ -19,6 +19,10 @@ export const PATIENTS_HREF = "/patients";
 export const EVIDENCE_HREF = "/evidence";
 export const TRUST_HREF = "/trust";
 export const RESEARCH_HREF = "/research";
+export const ABOUT_HREF = "/about";
+
+// Portal section anchors that other pages link to.
+export const PORTAL_ASSISTANT_HREF = `${PORTAL_HREF}#assistant`;
 
 // Primary nav, in order. The footer reuses these labels.
 export const NAV_LINKS = [
@@ -27,5 +31,5 @@ export const NAV_LINKS = [
   { href: PATIENTS_HREF, label: "The patient app" },
   { href: EVIDENCE_HREF, label: "Evidence" },
   { href: TRUST_HREF, label: "Clinical rules" },
-  { href: "/about", label: "About" },
+  { href: ABOUT_HREF, label: "Company" },
 ] as const;

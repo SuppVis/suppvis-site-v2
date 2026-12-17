@@ -2,26 +2,28 @@ import type { Metadata } from "next";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import AboutHero from "./sections/AboutHero";
-import Origin from "./sections/Origin";
+import WhyWeBuiltIt from "./sections/WhyWeBuiltIt";
+import WhatWeBelieve from "./sections/WhatWeBelieve";
 import FounderProfiles from "./sections/FounderProfiles";
-import Beliefs from "./sections/Beliefs";
-import VisQuote from "./sections/VisQuote";
 import AboutCta from "./sections/AboutCta";
 
+// Plan: docs/v4/Website_Plan_v4_Company_Demo_Approved_2026-12-16.md. Founder
+// bios are untouched in this build; Tanner and Connor rewrite them.
+const TITLE = "About SuppVis | Built by two brothers who needed this to exist";
+const DESCRIPTION =
+  "SuppVis was built by two brothers to give the clinician the whole month between visits, built on evidence, not the open internet.";
+
 export const metadata: Metadata = {
-  title: "About SuppVis | Built by two brothers who needed this to exist",
-  description:
-    "SuppVis was built by two brothers: one managing Type 1 diabetes and building the system, the other in naturopathic training doing its clinical review. A between-visits record for patients and the practitioners caring for them.",
+  title: TITLE,
+  description: DESCRIPTION,
   openGraph: {
-    title: "About SuppVis | Built by two brothers who needed this to exist",
-    description:
-      "SuppVis was built by two brothers: one managing Type 1 diabetes and building the system, the other in naturopathic training doing its clinical review. A between-visits record for patients and the practitioners caring for them.",
+    title: TITLE,
+    description: DESCRIPTION,
     url: "https://suppvis.health/about",
   },
   twitter: {
-    title: "About SuppVis | Built by two brothers who needed this to exist",
-    description:
-      "SuppVis was built by two brothers: one managing Type 1 diabetes and building the system, the other in naturopathic training doing its clinical review. A between-visits record for patients and the practitioners caring for them.",
+    title: TITLE,
+    description: DESCRIPTION,
   },
   alternates: {
     canonical: "/about",
@@ -34,10 +36,9 @@ export default function AboutPage() {
       <Nav />
       <main>
         <AboutHero />
-        <Origin />
+        <WhyWeBuiltIt />
+        <WhatWeBelieve />
         <FounderProfiles />
-        <Beliefs />
-        <VisQuote />
         <AboutCta />
       </main>
       <Footer />
